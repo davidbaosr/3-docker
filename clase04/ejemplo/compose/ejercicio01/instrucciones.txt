@@ -1,0 +1,16 @@
+Es una aplicación sencilla que genera JWT con Algoritmo RSA (asimétrico). Necesita el certificado privado
+para firmar. El certificado público se utiliza para verificar la legitimidad.
+
+1. Crear dos volumenes gestionados por Docker. EL primero, llamado private_vol, debe de contener el certificado privado. El segundo volumen,
+llamado public_vol debe tener el certificado público. PISTA: Podéis usar un Alpine junto a docker file para rellenar estos volumenes.
+
+2. Construir una imagen Docker de la aplicación JWT. Debe contener todos los ENV que necesita la aplicación.
+
+3. Subirla a vuestro repositorio de imagenes.
+
+4. Borrar todo contenedor e imagenes en vuestro PC local.
+
+5. Arrancar la imagen haciendo un docker run vuestro_repo/imagen.
+
+6. Crear un docker compose que contega esa imagen y una imagen de mongo:7. Se deben de poder comunicar y es necesario que al mongo se pueda acceder
+a través del mongo compass.

@@ -1,0 +1,54 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-with-jwt
+  labels:
+    app: app-with-jwt
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-with-jwt
+  template:
+    metadata:
+      labels:
+        app: app-with-jwt
+    spec:
+      containers:
+      - name: app-with-jwt-container
+        image: joseagcv/app-with-jwt
+        ports:
+        - containerPort: 8000
+        volumeMounts:
+        - mountPath: "/app/public/"
+          name: public-vol
+          readOnly: true
+        env:
+        - name: MONGO_URI
+          value: "mongodb://mongo-service:8000"
+        - name: PUBLIC_PATH
+          value: "/app/public/public.pem"
+      volumes:
+      - name: public-vol
+        secret:
+          secretName: public-cert
+
+      imagePullSecrets:
+      - name: repo-secret
+      
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-with-jwt-service
+spec:
+  type: NodePort
+  selector:
+    app: app-with-jwt
+  ports:
+    - protocol: TCP
+      port: 8000 
+      targetPort: 8000
+      nodePort: 30080

@@ -1,0 +1,36 @@
+services:
+  jwt-app:
+    image: joseagcv/jwt-app
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017
+      - PRIVATE_PATH=/app/private/private.pem
+      - PUBLIC_PATH=/app/public/public.pem
+    volumes:
+      - public_vol:/app/public/
+      - private_vol:/app/private/
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27018:27017"
+
+  app-with-app:
+    build: ./jwt-based-app
+    ports:
+      - "8001:8000"
+    volumes:
+      - public_vol:/app/public/
+    environment:
+      - PUBLIC_PATH=/app/public/public.pem
+      - MONGO_URI=mongodb://mongo:27017
+
+volumes:
+  private_vol:
+    external: true
+  public_vol:
+    external: true
+
+networks:
+  red-hola:
